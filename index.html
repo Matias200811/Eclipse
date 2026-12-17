@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070910">
+<title>ECLIPSE: Rift Runner | LEOX</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><div class="brand"><span class="logo"></span><strong>LEOX</strong><span class="brandline"></span><span class="sub">CREATIVE SOUND EXPERIENCE</span></div><span class="status"><i></i> JUEGO 2D</span></header>
+<div class="heading"><div><p class="eyebrow">ECLIPSE <span>/</span> EXPERIMENTO 02</p><h1>RIFT<span>RUNNER</span><b>.</b></h1></div><div class="headcopy"><span class="mission">MISIÓN</span><p>Recoge 12 núcleos de energía y sella la brecha.</p></div></div>
+<div class="playfield">
+<div class="hud">
+<div class="score"><label>PUNTUACIÓN</label><strong id="score">0000</strong></div>
+<div class="wave"><label>SECTOR <span id="sector">01</span> / 03</label><div class="progress" id="progress" aria-label="Núcleos recolectados"></div><small><span id="cores">0</span>/12 NÚCLEOS</small></div>
+<div class="life"><label>INTEGRIDAD</label><div id="life" class="hearts" aria-label="3 vidas"></div></div>
+</div>
+<canvas id="game" width="1100" height="570" tabindex="0" aria-label="Videojuego espacial. Flechas para moverte y espacio para disparar."></canvas>
+<div id="overlay" class="overlay">
+<div class="overlay-inner">
+<div class="overlay-icon" aria-hidden="true"><span></span></div>
+<span class="overline" id="overlayTag">PROTOCOLO DE VUELO</span>
+<h2 id="overlayTitle">CRUZA LA<br>BRECHA<span>.</span></h2>
+<p id="overlayText">Pilota una nave de luz, esquiva anomalías y recupera los 12 núcleos antes de que el vacío te alcance.</p>
+<button id="action" class="primary">JUGAR <span>▶</span></button>
+<div class="hint">FLECHAS · MOVER &nbsp;&nbsp; | &nbsp;&nbsp; ESPACIO · DISPARAR</div>
+</div>
+</div>
+<div class="notice" id="notice" aria-live="polite"></div>
+<div class="legend"><span><i class="dot cyan"></i>Núcleo</span><span><i class="dot pink"></i>Anomalía</span></div>
+</div>
+<div class="controlpanel">
+<div class="control keyboard"><div class="dpad"><button data-key="ArrowUp" class="up" aria-label="Mover arriba">▲</button><button data-key="ArrowLeft" class="left" aria-label="Mover izquierda">◀</button><button data-key="ArrowDown" class="down" aria-label="Mover abajo">▼</button><button data-key="ArrowRight" class="right" aria-label="Mover derecha">▶</button></div><div><label>MOVIMIENTO</label><p>Usa las flechas</p></div></div>
+<div class="control fire"><button id="shoot" data-key="Space" aria-label="Disparar">ESPACIO</button><div><label>DISPARO</label><p>Elimina anomalías</p></div></div>
+<div class="control sound"><button id="soundToggle" aria-pressed="true" aria-label="Desactivar sonido"><span id="soundSymbol">◉</span><span id="soundText">Sonido ON</span></button><div><label for="volume">VOLUMEN <output id="volValue">65%</output></label><input id="volume" type="range" min="0" max="1" step=".01" value=".65"></div></div>
+<div class="control pause"><button id="pause">Ⅱ Pausar</button><button id="restart" aria-label="Reiniciar partida">↻</button></div>
+</div>
+<footer><span>LEANDRO FLORES · DISEÑO MULTIMEDIA · UPS</span><span>HTML5 AUDIO / CANVAS / JAVASCRIPT</span></footer>
+<audio id="music" src="audio/rift-ambient.mp3" loop preload="auto"></audio>
+<audio id="fx-shoot" src="audio/disparo.mp3" preload="auto"></audio>
+<audio id="fx-collect" src="audio/nucleo.mp3" preload="auto"></audio>
+<audio id="fx-hit" src="audio/impacto.mp3" preload="auto"></audio>
+<audio id="fx-destroy" src="audio/destruir.mp3" preload="auto"></audio>
+<audio id="fx-level" src="audio/sector.mp3" preload="auto"></audio>
+<audio id="fx-win" src="audio/victoria.mp3" preload="auto"></audio>
+<audio id="fx-lose" src="audio/gameover.mp3" preload="auto"></audio>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
